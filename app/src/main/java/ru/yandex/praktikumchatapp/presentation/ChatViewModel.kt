@@ -12,34 +12,29 @@ class ChatViewModel(
 ) : ViewModel() {
 
     private val repository = ChatRepository()
-    private val _stateMessages = MutableStateFlow<List<Message>>(emptyList())
-    val stateMessages = _stateMessages.asStateFlow()
-
-    private val _shouldShowKeyboard = MutableStateFlow(false)
-    val shouldShowKeyboard = _shouldShowKeyboard.asStateFlow()
-
-    // TODO Задание 4: замените messages и shouldShowKeyboard на state
+    private val _chatState = MutableStateFlow(ChatState())
+    val chatState = _chatState.asStateFlow()
 
     init {
         viewModelScope.launch {
             while (isWithReplies) {
                 repository.getReplyMessage().collect { response ->
+                    val currentState = _chatState.value
+                    val isFirstMessage = currentState.messages.isEmpty()
 
-                    val currentMessages = _stateMessages.value
-                    _stateMessages.value =
-                        currentMessages + Message.OtherMessage(response)
-
-                    if (currentMessages.isEmpty()) {
-                        _shouldShowKeyboard.value = true
-                    }
-
+                    _chatState.value = currentState.copy(
+                        messages = currentState.messages + Message.OtherMessage(response),
+                        shouldShowKeyboard = currentState.shouldShowKeyboard || isFirstMessage,
+                    )
                 }
             }
         }
     }
 
     fun sendMyMessage(messageText: String) {
-        val currentMessages = _stateMessages.value
-        _stateMessages.value = currentMessages + Message.MyMessage(messageText)
+        val currentState = _chatState.value
+        _chatState.value = currentState.copy(
+            messages = currentState.messages + Message.MyMessage(messageText),
+        )
     }
 }
