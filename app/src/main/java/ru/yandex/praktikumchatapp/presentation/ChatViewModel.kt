@@ -15,7 +15,8 @@ class ChatViewModel(
     private val _stateMessages = MutableStateFlow<List<Message>>(emptyList())
     val stateMessages = _stateMessages.asStateFlow()
 
-    // TODO Задание 3: добавьте состояние shouldShowKeyboard
+    private val _shouldShowKeyboard = MutableStateFlow(false)
+    val shouldShowKeyboard = _shouldShowKeyboard.asStateFlow()
 
     // TODO Задание 4: замените messages и shouldShowKeyboard на state
 
@@ -27,6 +28,10 @@ class ChatViewModel(
                     val currentMessages = _stateMessages.value
                     _stateMessages.value =
                         currentMessages + Message.OtherMessage(response)
+
+                    if (currentMessages.isEmpty()) {
+                        _shouldShowKeyboard.value = true
+                    }
 
                 }
             }
