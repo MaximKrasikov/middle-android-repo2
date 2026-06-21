@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ru.yandex.praktikumchatapp.data.ChatRepository
 
@@ -32,9 +33,10 @@ class ChatViewModel(
     }
 
     fun sendMyMessage(messageText: String) {
-        val currentState = _chatState.value
-        _chatState.value = currentState.copy(
-            messages = currentState.messages + Message.MyMessage(messageText),
-        )
+        _chatState.update { currentState ->
+            currentState.copy(
+                messages = currentState.messages + Message.MyMessage(messageText),
+            )
+        }
     }
 }
