@@ -9,10 +9,6 @@ import kotlin.random.Random
 
 class ChatApi {
 
-    companion object {
-        private const val MAXIMUM_RESPONSE_DELAY = 5000L
-    }
-
     private val responses = listOf(
         "Отлично!",
         "Понял.",
@@ -94,5 +90,8 @@ class ChatApi {
         }*/
             emit(responses.random())
         }
+    }
+    companion object {
+        private const val MAXIMUM_RESPONSE_DELAY = 5000L
     }
 }

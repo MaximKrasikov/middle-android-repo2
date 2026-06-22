@@ -8,11 +8,6 @@ class ChatRepository(
     private val api: ChatApi = ChatApi()
 ) {
 
-    companion object {
-        private const val MAX_RETRIES = 3
-        private const val INITIAL_DELAY_MS = 1000L
-    }
-
     fun getReplyMessage(): Flow<String> {
         var delayMs = INITIAL_DELAY_MS
         return api.getReply()
@@ -25,5 +20,10 @@ class ChatRepository(
                     false
                 }
             }
+    }
+
+    companion object {
+        private const val MAX_RETRIES = 3
+        private const val INITIAL_DELAY_MS = 1000L
     }
 }

@@ -56,10 +56,6 @@ class ChatViewModelTest {
             }.joinAll()
         }
 
-        val messages = viewModel.chatState.value.messages
-        assert(messages.size == messagesToSend.size)
-        messagesToSend.forEach { expectedMessage ->
-            assert(messages.contains(expectedMessage))
-        }
+        assert(viewModel.chatState.value.messages == messagesToSend)
     }
 }
